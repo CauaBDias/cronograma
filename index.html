@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Projeto ENEM • Estudos • Treinos • Dieta</title>
+<style>
+  :root{
+    --bg: #0f1220;
+    --panel: #14182b;
+    --panel-2:#101425;
+    --text: #eef1f7;
+    --muted:#aab3c5;
+    --brand:#6dd6ff;
+    --brand-2:#5ee8b0;
+    --accent:#ffd166;
+    --danger:#ff6b6b;
+    --ok:#00c896;
+    --card:#1a1f38;
+    --chip:#202642;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", Cantarell, "DejaVu Sans", "Trebuchet MS", sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 1200px at 20% -10%, #1e2548 0%, transparent 60%),
+                radial-gradient(800px 800px at 120% 20%, #0b2237 0%, transparent 60%),
+                var(--bg);
+  }
+
+  /* Layout */
+  .wrap{max-width:1100px;margin:0 auto;padding:24px}
+  header.hero{
+    background: linear-gradient(160deg, #1a2140, #111528 65%);
+    border:1px solid #2a335b;
+    border-radius: var(--radius);
+    padding:24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .tag{
+    display:inline-flex; gap:8px; align-items:center;
+    padding:6px 12px; border-radius:999px;
+    background: linear-gradient(180deg, #1b2243, #12172d);
+    border:1px solid #2a335b; color:var(--brand);
+    font-weight:600; font-size:13px; letter-spacing:.2px;
+  }
+  .hero h1{
+    margin:14px 0 0;
+    font-size: clamp(24px, 3.4vw, 40px);
+    line-height:1.1;
+  }
+  .hero p{color:var(--muted); margin:10px 0 0; max-width:800px}
+  .chips{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px}
+  .chip{
+    background: var(--chip);
+    border:1px solid #2b3256;
+    color:#cfd6ea; padding:7px 12px; border-radius:999px; font-size:13px
+  }
+  .grid{
+    display:grid; gap:18px;
+  }
+  @media(min-width:900px){
+    .grid.cols-3{grid-template-columns: 1fr 1fr 1fr}
+    .grid.cols-2{grid-template-columns: 1fr 1fr}
+  }
+
+  /* Tabs (CSS only) */
+  .tabs{
+    margin-top:22px;
+    background: linear-gradient(180deg, #141a34, #0f1326);
+    border:1px solid #26305a;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+  .tab-nav{
+    display:flex; flex-wrap:wrap; gap:8px; padding:10px; background:#0f142b; border-bottom:1px solid #222a4f;
+    position: sticky; top:0; z-index:2;
+  }
+  .tab-nav a{
+    text-decoration:none; color:#cbd5f0; font-weight:600; font-size:14px;
+    padding:10px 14px; border-radius:10px; border:1px solid #25305a;
+    background: #161c3a; transition:.2s ease;
+  }
+  .tab-nav a:hover{transform: translateY(-1px); border-color:#3a4a86}
+  .tab-nav a.is-active{color:#0d1b2a; background: linear-gradient(90deg, var(--brand), var(--brand-2)); border-color:transparent}
+
+  .tab-content{padding:18px}
+  section.tab-panel{display:none}
+  section.tab-panel.active{display:block}
+
+  /* Cards */
+  .card{
+    background: linear-gradient(180deg, #182048, #121834);
+    border:1px solid #2a345f;
+    border-radius:12px; padding:16px; box-shadow: var(--shadow);
+  }
+  .card h3{margin:0 0 6px}
+  .sub{color:var(--muted); font-size:13.5px}
+
+  /* Timelines */
+  .timeline{display:grid; gap:12px}
+  .slot{
+    background: var(--card);
+    border:1px solid #2a3563;
+    border-radius:10px; padding:12px;
+    display:grid; gap:8px;
+  }
+  .slot .head{display:flex; justify-content:space-between; align-items:center}
+  .when{font-weight:700; color:#d8e2ff}
+  .tag-sm{
+    padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid #33407a;
+    background:#1a2143; color:#bcd3ff;
+  }
+
+  /* Checklist */
+  .checklist{display:grid; gap:8px; margin-top:10px}
+  .check{
+    display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center;
+    background:#141a36; border:1px solid #2a3563; border-radius:10px; padding:10px;
+  }
+  .check input[type="checkbox"]{width:18px; height:18px; accent-color:#5ee8b0}
+  .check .label{font-weight:600}
+  .check .meta{font-size:12.5px; color:#aeb8d5}
+
+  /* Diet grid */
+  .meal{background: var(--card); border:1px solid #2a3563; border-radius:12px; padding:14px}
+  .meal h4{margin:0 0 6px}
+  .meal ul{margin:8px 0 0 18px}
+  .meal li{margin:4px 0}
+
+  /* Week overview */
+  .week{display:grid; gap:14px}
+  @media(min-width:900px){ .week{grid-template-columns: repeat(7, 1fr)} }
+  .day{
+    background: linear-gradient(180deg, #161c3a, #101532);
+    border:1px solid #26305a; border-radius:12px; padding:12px;
+  }
+  .day h4{margin:0 0 8px}
+  .pill{display:inline-block; background:#20284a; border:1px solid #2c3763; color:#d6def7; padding:3px 8px; border-radius:999px; font-size:12.5px; margin:3px 4px 0 0}
+
+  /* Footer/print */
+  .foot{color:#98a6c9; font-size:12.5px; margin-top:8px}
+
+  @media print{
+    body{background:#fff; color:#000}
+    header.hero, .tab-nav{box-shadow:none}
+    .tabs, .card, .slot, .meal, .day{border-color:#ccc; background:#fff}
+    .tab-nav{display:none}
+    section.tab-panel{display:block !important; page-break-inside:avoid}
+    .chip, .tag, .tag-sm{border:1px solid #999; color:#000; background:#fff}
+    a{color:#000; text-decoration:none}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <header class="hero">
+      <span class="tag">Projeto ENEM • Rotina Inteligente</span>
+      <h1>Estudos, Treinos e Dieta (18/08 → início de nov/2025)</h1>
+      <p>
+        Rotina alinhada com sua escola (7:00–12:15), trabalho Jovem Aprendiz (13:10–17:00, capoeira e aulas),
+        estudo pós-trabalho, treinos à noite e alimentação prática.
+      </p>
+      <div class="chips">
+        <span class="chip">Idade: 17</span>
+        <span class="chip">Altura: 1,75m</span>
+        <span class="chip">Peso: 70kg</span>
+        <span class="chip">Objetivo: ENEM + Força/Hipertrofia</span>
+        <span class="chip">Treinos: Calistenia + Pesos (bolsa)</span>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs" id="tabs">
+      <nav class="tab-nav">
+        <a href="#estudos" class="is-active">Estudos</a>
+        <a href="#treinos">Treinos</a>
+        <a href="#dieta">Dieta</a>
+        <a href="#semana">Semana Completa</a>
+        <a href="#check">Checklist Diário</a>
+      </nav>
+
+      <div class="tab-content">
+
+        <!-- ESTUDOS -->
+        <section id="estudos" class="tab-panel active">
+          <div class="grid cols-3">
+            <div class="card">
+              <h3>Segunda</h3>
+              <div class="sub">18:00–19:00 • Matemática (questões + teoria)</div>
+              <div class="timeline" style="margin-top:10px">
+                <div class="slot">
+                  <div class="head">
+                    <div class="when">Escola 07:00–12:15</div>
+                    <span class="tag-sm">Estudo regular</span>
+                  </div>
+                  <div class="sub">Intervalo 09:30–10:00 (lanche)</div>
+                </div>
+                <div class="slot">
+                  <div class="head">
+                    <div class="when">Trabalho 13:10–17:00</div>
+                    <span class="tag-sm">Capoeira + Informática</span>
+                  </div>
+                  <div class="sub">Capoeira 13:30–15:10 • Informática 15:30–17:00</div>
+                </div>
+                <div class="slot">
+                  <div class="head">
+                    <div class="when">Estudo 18:00–19:00</div>
+                    <span class="tag-sm">Matemática</span>
+                  </div>
+                  <div class="sub">Foco em questões e revisão de erros.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Terça</h3>
+              <div class="sub">18:00–19:00 • Português + Redação</div>
+              <div class="timeline" style="margin-top:10px">
+                <div class="slot"><div class="head"><div class="when">Escola 07:00–12:15</div><span class="tag-sm">Aulas</span></div></div>
+                <div class="slot"><div class="head"><div class="when">Trabalho 13:10–17:00</div><span class="tag-sm">Rotina</span></div><div class="sub">Sem capoeira fixa citada (segue cronograma local).</div></div>
+                <div class="slot"><div class="head"><div class="when">Estudo 18:00–19:00</div><span class="tag-sm">Linguagens</span></div><div class="sub">Gramática aplicada + 30 min redação (ideias/estrutura).</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Quarta</h3>
+              <div class="sub">18:00–19:00 • Natureza (Física/Química/Bio)</div>
+              <div class="timeline" style="margin-top:10px">
+                <div class="slot"><div class="head"><div class="when">Escola 07:00–12:15</div><span class="tag-sm">Aulas</span></div></div>
+                <div class="slot"><div class="head"><div class="when">Trabalho 13:10–17:00</div><span class="tag-sm">Capoeira + Teoria</span></div><div class="sub">Capoeira 13:30–15:10 • Teoria 15:30–17:00</div></div>
+                <div class="slot"><div class="head"><div class="when">Estudo 18:00–19:00</div><span class="tag-sm">Natureza</span></div><div class="sub">Questões + fórmulas essenciais.</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Quinta</h3>
+              <div class="sub">18:00–19:00 • Humanas (Hist/Geo/Soc/Fil)</div>
+              <div class="timeline" style="margin-top:10px">
+                <div class="slot"><div class="head"><div class="when">Escola 07:00–12:15</div><span class="tag-sm">Aulas</span></div></div>
+                <div class="slot"><div class="head"><div class="when">Trabalho 13:10–17:00</div><span class="tag-sm">Capoeira + Vida</span></div><div class="sub">Capoeira 13:30–15:10 • Aprendizagem de vida 15:30–17:00</div></div>
+                <div class="slot"><div class="head"><div class="when">Estudo 18:00–19:00</div><span class="tag-sm">Humanas</span></div><div class="sub">Linhas do tempo + mapas mentais.</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Sexta</h3>
+              <div class="sub">18:00–19:00 • Revisão geral + erros</div>
+              <div class="timeline" style="margin-top:10px">
+                <div class="slot"><div class="head"><div class="when">Escola 07:00–12:15</div><span class="tag-sm">Aulas</span></div></div>
+                <div class="slot"><div class="head"><div class="when">Trabalho 13:10–17:00</div><span class="tag-sm">Capoeira dupla</span></div><div class="sub">Capoeira 13:30–15:10 e 15:30–17:00</div></div>
+                <div class="slot"><div class="head"><div class="when">Estudo 18:00–19:00</div><span class="tag-sm">Revisão</span></div><div class="sub">Caderno de erros + 20 questões mistas.</div></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Finais de Semana</h3>
+              <div class="sub">Sábado: 10:30–12:00 revisão/simulado • 15:00–16:00 redação. Domingo: 16:00–17:00 resumos.</div>
+              <div class="timeline" style="margin-top:10px">
+                <div class="slot"><div class="head"><div class="when">Sábado Manhã</div><span class="tag-sm">Revisão</span></div><div class="sub">10 questões de cada área (quando possível) + análise de erros.</div></div>
+                <div class="slot"><div class="head"><div class="when">Sábado Tarde</div><span class="tag-sm">Redação</span></div><div class="sub">1 proposta • Tese + 2 argumentos + proposta de intervenção.</div></div>
+                <div class="slot"><div class="head"><div class="when">Domingo 16:00–17:00</div><span class="tag-sm">Leve</span></div><div class="sub">Resumos, fórmulas, leitura rápida.</div></div>
+              </div>
+            </div>
+          </div>
+          <p class="foot">Dica: use intervalos/transportes para flashcards ou vídeos curtos.</p>
+        </section>
+
+        <!-- TREINOS -->
+        <section id="treinos" class="tab-panel">
+          <div class="grid cols-3">
+            <div class="card">
+              <h3>Segunda — Peito/Ombro/Tríceps</h3>
+              <ul class="sub">
+                <li>Flexões tradicionais — 4× até a fadiga</li>
+                <li>Flexões diamante — 3× 12–15</li>
+                <li>Flexões declinadas — 3× 10–12</li>
+                <li>Desenvolvimento (bolsa) — 3× 12</li>
+                <li>Tríceps testa (bolsa) — 3× 10–12</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Terça — Pernas & Core</h3>
+              <ul class="sub">
+                <li>Agachamento livre — 4× 20 (ou fadiga)</li>
+                <li>Afundo — 3× 12 cada perna</li>
+                <li>Panturrilha — 4× 20</li>
+                <li>Prancha — 3× 1 min</li>
+                <li>Abdominal canivete — 3× 12</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Quarta — Costas & Bíceps</h3>
+              <ul class="sub">
+                <li>Remada curvada (bolsa) — 4× 12</li>
+                <li>Rosca bíceps (bolsa) — 4× 12</li>
+                <li>Remada unilateral — 3× 12 cada braço</li>
+                <li>Prancha lateral — 3× 30s cada lado</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Quinta — Full Body Leve</h3>
+              <ul class="sub">
+                <li>Circuito 2–3 rounds:</li>
+                <li>10 flexões • 15 agachamentos • 20 abdominais • 10 burpees</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Sexta — Peito/Ombro/Tríceps</h3>
+              <ul class="sub">
+                <li>Repetir a segunda (ajuste volume conforme cansaço)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Sábado — Força (Calistenia)</h3>
+              <ul class="sub">
+                <li>Flexões explosivas — 4× fadiga</li>
+                <li>Agachamentos explosivos — 4× 15</li>
+                <li>Prancha com peso — 4× 1 min</li>
+                <li>Isometria de flexão — 3× 30s</li>
+              </ul>
+              <h3 style="margin-top:14px">Domingo — Mobilidade + Core</h3>
+              <ul class="sub">
+                <li>Alongamento dinâmico 15 min</li>
+                <li>Prancha frontal/lateral + hollow hold • 3 rounds (30s cada)</li>
+              </ul>
+            </div>
+          </div>
+          <p class="foot">Seu treino atual é ~19:00–20:00. Ajuste volume se a capoeira tiver pesado no dia.</p>
+        </section>
+
+        <!-- DIETA -->
+        <section id="dieta" class="tab-panel">
+          <div class="grid cols-2">
+            <div class="meal">
+              <h4>Café da manhã (06:20–06:40)</h4>
+              <ul>
+                <li>1 banana + 2 colheres de aveia + 1 colher de pasta de amendoim</li>
+                <li>300 ml de água</li>
+              </ul>
+              <div class="sub">Se não quiser comer, leve para o intervalo.</div>
+            </div>
+            <div class="meal">
+              <h4>Lanche da manhã (intervalo 09:30–10:00)</h4>
+              <ul>
+                <li>Sanduíche integral com ovo mexido</li>
+                <li>1 fruta (maçã/pera/uva)</li>
+              </ul>
+            </div>
+            <div class="meal">
+              <h4>Almoço (12:20–12:45) — preparar marmita ajuda</h4>
+              <ul>
+                <li>150g arroz • 100g feijão</li>
+                <li>150g frango/ovo cozido</li>
+                <li>Salada à vontade</li>
+              </ul>
+              <div class="sub">Você raramente almoça — tente garantir pelo menos proteína + carbo simples.</div>
+            </div>
+            <div class="meal">
+              <h4>Pré-treino (17:30)</h4>
+              <ul>
+                <li>1 banana + 1 colher de mel/rapadura</li>
+                <li>500 ml de água</li>
+              </ul>
+            </div>
+            <div class="meal">
+              <h4>Jantar (pós-treino ~20:30–21:30)</h4>
+              <ul>
+                <li>150g arroz ou macarrão integral</li>
+                <li>150g frango/peixe/carne magra</li>
+                <li>Legumes/salada</li>
+              </ul>
+            </div>
+            <div class="meal">
+              <h4>Ceia (opcional, ~23:30)</h4>
+              <ul>
+                <li>Leite 1 copo + cacau puro (ou whey, se quiser)</li>
+              </ul>
+            </div>
+          </div>
+          <p class="foot">Regras: ≥ 2L água/dia • Aumente carbo se quiser ganhar massa mais rápido • Sem frescura com alimentos “normais”, evitando só os que você não curte (bucho, moela etc.).</p>
+        </section>
+
+        <!-- SEMANA COMPLETA -->
+        <section id="semana" class="tab-panel">
+          <div class="week">
+            <div class="day">
+              <h4>Seg</h4>
+              <div class="pill">06:20 Acorda</div>
+              <div class="pill">07:00–12:15 Escola</div>
+              <div class="pill">13:10–17:00 Trabalho</div>
+              <div class="pill">Capoeira 13:30–15:10</div>
+              <div class="pill">Informática 15:30–17:00</div>
+              <div class="pill">18:00–19:00 Estudo: Matemática</div>
+              <div class="pill">19:00–20:00 Treino</div>
+              <div class="pill">21:30–22:00 Jantar/Banho</div>
+              <div class="pill">Dormir ~00:00</div>
+            </div>
+            <div class="day">
+              <h4>Ter</h4>
+              <div class="pill">Escola 07:00–12:15</div>
+              <div class="pill">Trabalho 13:10–17:00</div>
+              <div class="pill">18:00–19:00 Estudo: Port/Redação</div>
+              <div class="pill">19:00–20:00 Treino</div>
+            </div>
+            <div class="day">
+              <h4>Qua</h4>
+              <div class="pill">Escola 07:00–12:15</div>
+              <div class="pill">Trabalho 13:10–17:00</div>
+              <div class="pill">Capoeira 13:30–15:10</div>
+              <div class="pill">Teoria capoeira 15:30–17:00</div>
+              <div class="pill">18:00–19:00 Estudo: Natureza</div>
+              <div class="pill">19:00–20:00 Treino</div>
+            </div>
+            <div class="day">
+              <h4>Qui</h4>
+              <div class="pill">Escola 07:00–12:15</div>
+              <div class="pill">Trabalho 13:10–17:00</div>
+              <div class="pill">Capoeira 13:30–15:10</div>
+              <div class="pill">Aprendizagem de vida 15:30–17:00</div>
+              <div class="pill">18:00–19:00 Estudo: Humanas</div>
+              <div class="pill">19:00–20:00 Treino (leve/circuito)</div>
+            </div>
+            <div class="day">
+              <h4>Sex</h4>
+              <div class="pill">Escola 07:00–12:15</div>
+              <div class="pill">Trabalho 13:10–17:00</div>
+              <div class="pill">Capoeira 13:30–15:10</div>
+              <div class="pill">Capoeira 15:30–17:00</div>
+              <div class="pill">18:00–19:00 Estudo: Revisão</div>
+              <div class="pill">19:00–20:00 Treino</div>
+              <div class="pill">Dormir ~02:00</div>
+            </div>
+            <div class="day">
+              <h4>Sáb</h4>
+              <div class="pill">Acorda 10:00–12:00</div>
+              <div class="pill">10:30–12:00 Revisão/Simulado</div>
+              <div class="pill">15:00–16:00 Redação</div>
+              <div class="pill">Força: Calistenia</div>
+              <div class="pill">Dormir ~02:00</div>
+            </div>
+            <div class="day">
+              <h4>Dom</h4>
+              <div class="pill">Livre manhã</div>
+              <div class="pill">16:00–17:00 Resumos/Fórmulas</div>
+              <div class="pill">Mobilidade + Core</div>
+              <div class="pill">Dormir ~00:00</div>
+            </div>
+          </div>
+          <p class="foot">Ajuste horários finos conforme deslocamentos (ex.: mercado/padaria até 18:00).</p>
+        </section>
+
+        <!-- CHECKLIST DIÁRIO -->
+        <section id="check" class="tab-panel">
+          <div class="grid cols-2">
+            <div class="card">
+              <h3>Rotina Base — Dias de Semana</h3>
+              <div class="checklist">
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Café da manhã/lanche antecipado</div>
+                  <div class="meta">Banana + aveia + pasta amendoim (ou levar pro intervalo)</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Água 2L/dia</div>
+                  <div class="meta">Divida em 4 garrafas de 500ml</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Estudo 18:00–19:00</div>
+                  <div class="meta">Tema do dia (Mat/Port/Nat/Hum/Revisão)</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Treino 19:00–20:00</div>
+                  <div class="meta">Respeite o corpo após capoeira</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Jantar proteico</div>
+                  <div class="meta">Carbo + proteína + legumes</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Sono</div>
+                  <div class="meta">Meta ~00:00 (sexta/sábado ~02:00)</div>
+                </label>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Finais de Semana</h3>
+              <div class="checklist">
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Sábado 10:30–12:00</div>
+                  <div class="meta">Revisão + mini simulado</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Sábado 15:00–16:00</div>
+                  <div class="meta">Redação completa</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Sábado — Treino de força</div>
+                  <div class="meta">Explosivo + isometrias</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Domingo 16:00–17:00</div>
+                  <div class="meta">Resumos + fórmulas</div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" />
+                  <div class="label">Domingo — Mobilidade + Core</div>
+                  <div class="meta">Recuperação ativa</div>
+                </label>
+              </div>
+            </div>
+          </div>
+          <p class="foot">Use este checklist para marcar o feito do dia (não persiste ao recarregar).</p>
+        </section>
+
+      </div>
+    </div>
+
+    <p class="foot">Dica: Ctrl/Cmd+P para imprimir em versão limpa (automático pelo CSS).</p>
+  </div>
+
+<script>
+  // Pequeno JS para alternar abas com estado visual, sem libs.
+  (function(){
+    const navLinks = document.querySelectorAll('.tab-nav a');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function activate(hash){
+      const id = (hash || '#estudos');
+      panels.forEach(p => p.classList.toggle('active', '#'+p.id === id));
+      navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+    }
+    // Inicial
+    activate(location.hash);
+
+    // Clique
+    navLinks.forEach(a => a.addEventListener('click', (e) => {
+      // permitir navegação do hash; apenas tratar visual
+      const href = a.getAttribute('href');
+      activate(href);
+    }));
+
+    // Mudança de hash (ex.: back/forward)
+    window.addEventListener('hashchange', () => activate(location.hash));
+  })();
+</script>
+</body>
+</html>
